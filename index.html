@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>⚛️ React in Notepad</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+        button { padding: 12px 24px; font-size: 20px; background: #0a1e3c; color: white; border: none; border-radius: 40px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <!-- 1. Load React and ReactDOM from a CDN (Internet required) -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    
+    <!-- 2. Load Babel (this magically turns JSX into plain JS in the browser) -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- 3. Write React code! Notice type="text/babel" -->
+    <script type="text/babel">
+        function App() {
+            // This is React State (useState is a React Hook)
+            const [count, setCount] = React.useState(0);
+
+            return (
+                <div>
+                    <h1>🧮 React Counter</h1>
+                    <h2>{count}</h2>
+                    <button onClick={() => setCount(count + 1)}>
+                        Click me
+                    </button>
+                    <p><small>Written in Notepad, running in the browser.</small></p>
+                </div>
+            );
+        }
+
+        // Find the <div id="root"> and inject our App component
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+</body>
+</html>
